@@ -2,24 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KormAuto AI — Luxury Car Valuation Engine</title>
+<title>KormAuto AI — Luxury Car Valuation</title>
 <script>
 window.S={fuel:0,trans:0,own:0,cond:0.05};
-function P(g,v,el){
-  window.S[g]=v;
-  var a=el.parentNode.getElementsByTagName('button');
-  for(var i=0;i<a.length;i++){a[i].className='pill';}
-  el.className='pill on';
-  C();
-}
+function P(g,v,el){window.S[g]=v;var a=el.parentNode.getElementsByTagName('button');for(var i=0;i<a.length;i++)a[i].className='pill';el.className='pill on';C();}
 function C(){
   var b=parseFloat(document.getElementById('brand').value)||7.5;
   var body=parseFloat(document.getElementById('bodyType').value)||1;
   var age=parseFloat(document.getElementById('age').value)||0;
   var km=parseFloat(document.getElementById('km').value)||0;
-  document.getElementById('ageTxt').innerHTML=age+(age==1?' Year':' Years');
-  var p=b*body*Math.max(0.22,1-age*0.065)*Math.max(0.65,1-(km/100000)*0.12)*(1+window.S.fuel+window.S.trans-window.S.own+window.S.cond);
-  p=Math.max(1.2,p);
+  document.getElementById('ageTxt').innerHTML=age+(age==1?' Yr':' Yrs');
+  var p=Math.max(1.2,b*body*Math.max(0.22,1-age*0.065)*Math.max(0.65,1-(km/100000)*0.12)*(1+window.S.fuel+window.S.trans-window.S.own+window.S.cond));
   var d=Math.max(0.05,p*0.012);
   document.getElementById('pMain').innerHTML='₹ '+p.toFixed(2)+' Lakhs';
   document.getElementById('pRf').innerHTML='₹ '+(p-d).toFixed(2)+'L';
@@ -28,64 +21,43 @@ function C(){
 </script>
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 20%,#1f180b 0%,#09090d 55%,#040406 100%);color:#f8fafc;display:flex;justify-content:center;align-items:center;padding:16px;position:relative;overflow-x:hidden}
-.car-bg{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;pointer-events:none;z-index:0;opacity:0.35}
-.car-bg svg{width:96%;max-width:1100px;height:auto;filter:drop-shadow(0 0 32px rgba(212,175,55,0.45))}
-.wm{position:fixed;top:5%;left:0;right:0;text-align:center;font-size:17vw;font-weight:900;letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px rgba(212,175,55,.15);pointer-events:none;z-index:0}
-.card{position:relative;z-index:5;width:100%;max-width:520px;background:rgba(13,13,18,.86);backdrop-filter:blur(16px);border:1px solid rgba(212,175,55,.42);border-radius:22px;padding:20px 22px;box-shadow:0 25px 60px rgba(0,0,0,.9)}
-.badge{display:inline-block;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.45);color:#f3d27a;font-size:10.5px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:6px}
-h1{margin:0;font-size:26px;color:#f3d27a;letter-spacing:.02em}
-.sub{margin:3px 0 14px;font-size:12.5px;color:#cbd5e1}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.fld{margin-bottom:11px}
-label{display:flex;justify-content:space-between;font-size:10.5px;font-weight:700;color:#e2e8f0;text-transform:uppercase;margin-bottom:5px;letter-spacing:.04em}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 20%,#1f180b,#08080c 60%);color:#f8fafc;display:flex;justify-content:center;align-items:center;padding:12px;overflow-x:hidden}
+.car-bg{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;pointer-events:none;z-index:0;opacity:.38}
+.car-bg svg{width:95%;max-width:1050px;filter:drop-shadow(0 0 28px rgba(212,175,55,.45))}
+.wm{position:fixed;top:4%;left:0;right:0;text-align:center;font-size:16vw;font-weight:900;letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px rgba(212,175,55,.15);pointer-events:none;z-index:0}
+.card{position:relative;z-index:5;width:100%;max-width:520px;background:rgba(13,13,18,.88);backdrop-filter:blur(14px);border:1px solid rgba(212,175,55,.45);border-radius:20px;padding:18px 20px;box-shadow:0 24px 55px rgba(0,0,0,.9)}
+.badge{display:inline-block;background:rgba(212,175,55,.16);border:1px solid rgba(212,175,55,.45);color:#f3d27a;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px;margin-bottom:5px}
+h1{margin:0;font-size:24px;color:#f3d27a}
+.sub{margin:2px 0 12px;font-size:12px;color:#cbd5e1}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fld{margin-bottom:9px}
+label{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#e2e8f0;text-transform:uppercase;margin-bottom:4px}
 label b{color:#f3d27a}
-select,input[type=number]{width:100%;background:#191822;border:1px solid rgba(212,175,55,.35);color:#fff;padding:9px 10px;border-radius:10px;font-size:13.5px}
-input[type=range]{width:100%;accent-color:#d4af37;height:26px;cursor:pointer}
-.pills{display:flex;gap:6px}
-.pill{flex:1;padding:9px 4px;background:#191822;border:1px solid rgba(255,255,255,.14);border-radius:10px;color:#cbd5e1;font-size:12px;font-weight:600;cursor:pointer}
+select,input[type=number]{width:100%;background:#191822;border:1px solid rgba(212,175,55,.35);color:#fff;padding:8px 9px;border-radius:9px;font-size:13px}
+input[type=range]{width:100%;accent-color:#d4af37;height:22px;cursor:pointer}
+.pills{display:flex;gap:5px}
+.pill{flex:1;padding:8px 4px;background:#191822;border:1px solid rgba(255,255,255,.14);border-radius:9px;color:#cbd5e1;font-size:11.5px;font-weight:600;cursor:pointer}
 .pill.on{background:linear-gradient(135deg,#f3d27a,#a67c1e);color:#090a0f;font-weight:800;border-color:transparent}
-.btn{width:100%;margin-top:6px;padding:12px;border:none;border-radius:12px;background:linear-gradient(135deg,#f3d27a,#b48628);color:#090a0f;font-size:13.5px;font-weight:800;text-transform:uppercase;cursor:pointer;letter-spacing:.05em}
-.res{margin-top:12px;padding:13px;border-radius:14px;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.45);text-align:center}
-.price{font-size:30px;font-weight:800;color:#fff;margin:3px 0 7px}
-.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:11.5px;color:#e2e8f0}
-.chips span{background:#0b0a10;padding:4px 10px;border-radius:99px;border:1px solid rgba(212,175,55,.3)}
+.btn{width:100%;margin-top:4px;padding:11px;border:none;border-radius:11px;background:linear-gradient(135deg,#f3d27a,#b48628);color:#090a0f;font-size:13px;font-weight:800;text-transform:uppercase;cursor:pointer}
+.res{margin-top:10px;padding:11px;border-radius:13px;background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.5);text-align:center}
+.price{font-size:28px;font-weight:800;color:#fff;margin:2px 0 6px}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:11px;color:#e2e8f0}
+.chips span{background:#0b0a10;padding:3px 9px;border-radius:99px;border:1px solid rgba(212,175,55,.3)}
 .chips b{color:#f3d27a}
 </style>
 </head>
 <body onload="C()">
 <div class="wm">KORM</div>
 <div class="car-bg">
-  <svg viewBox="0 0 1000 380" fill="none" xmlns="http://w3.org">
-    <defs>
-      <linearGradient id="carStroke" x1="0%" y1="0%" x2="100%" y2="0%">
-        <stop offset="0%" stop-color="#f3d27a" stop-opacity="0.2"/>
-        <stop offset="50%" stop-color="#f3d27a" stop-opacity="0.95"/>
-        <stop offset="100%" stop-color="#f3d27a" stop-opacity="0.2"/>
-      </linearGradient>
-      <radialGradient id="floorGlow">
-        <stop offset="0%" stop-color="#d4af37" stop-opacity="0.5"/>
-        <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <!-- Showroom Floor Reflection -->
-    <ellipse cx="500" cy="312" rx="440" ry="22" fill="url(#floorGlow)"/>
-    <!-- Sleek Luxury Coupe Silhouette -->
-    <path d="M95 255 C95 225, 130 205, 225 190 C310 140, 415 112, 545 114 C655 116, 735 152, 815 192 C885 204, 920 222, 922 252 L922 276 C922 285, 910 290, 892 290 L838 290 C838 242, 758 242, 758 290 L292 290 C292 242, 212 242, 212 290 L125 290 C105 290, 95 280, 95 255 Z" stroke="url(#carStroke)" stroke-width="3.5" fill="rgba(212,175,55,0.08)"/>
-    <!-- Cabin Glass & Roofline -->
-    <path d="M275 186 C345 144, 425 126, 535 128 C625 130, 695 156, 755 188 L525 188 L515 132 M502 188 L275 186" stroke="#f3d27a" stroke-width="2" stroke-opacity="0.7" fill="rgba(243,210,122,0.06)"/>
-    <!-- Aerodynamic Side Character Line -->
-    <path d="M165 228 Q500 212 855 226" stroke="#f3d27a" stroke-width="2" stroke-opacity="0.65"/>
-    <!-- LED Headlight & Taillight Accents -->
-    <path d="M845 212 L905 222 L870 230 Z" fill="#fffbeb" fill-opacity="0.85"/>
-    <path d="M105 218 L155 212 L135 228 Z" fill="#ef4444" fill-opacity="0.75"/>
-    <!-- Front & Rear Alloy Wheels -->
-    <circle cx="252" cy="288" r="44" stroke="#f3d27a" stroke-width="3.5" fill="#09090d"/>
-    <circle cx="252" cy="288" r="28" stroke="#d4af37" stroke-width="2"/>
-    <circle cx="252" cy="288" r="9" fill="#f3d27a"/>
-    <circle cx="798" cy="288" r="44" stroke="#f3d27a" stroke-width="3.5" fill="#09090d"/>
-    <circle cx="798" cy="288" r="28" stroke="#d4af37" stroke-width="2"/>
-    <circle cx="798" cy="288" r="9" fill="#f3d27a"/>
+  <svg viewBox="0 0 1000 360" fill="none">
+    <ellipse cx="500" cy="300" rx="430" ry="20" fill="rgba(212,175,55,0.22)"/>
+    <path d="M95 245 C95 215,130 195,225 180 C310 130,415 102,545 104 C655 106,735 142,815 182 C885 194,920 212,922 242 L922 266 C922 275,910 280,892 280 L838 280 C838 232,758 232,758 280 L292 280 C292 232,212 232,212 280 L125 280 C105 280,95 270,95 245 Z" stroke="#f3d27a" stroke-width="3.5" fill="rgba(212,175,55,0.09)"/>
+    <path d="M275 176 C345 134,425 116,535 118 C625 120,695 146,755 178 L525 178 L515 122 M502 178 L275 176" stroke="#f3d27a" stroke-width="2" fill="rgba(243,210,122,0.07)"/>
+    <path d="M165 218 Q500 202 855 216" stroke="#f3d27a" stroke-width="2"/>
+    <path d="M845 202 L905 212 L870 220 Z" fill="#fffbeb"/>
+    <path d="M105 208 L155 202 L135 218 Z" fill="#ef4444"/>
+    <circle cx="252" cy="278" r="42" stroke="#f3d27a" stroke-width="3.5" fill="#09090d"/><circle cx="252" cy="278" r="24" stroke="#d4af37" stroke-width="2"/><circle cx="252" cy="278" r="8" fill="#f3d27a"/>
+    <circle cx="798" cy="278" r="42" stroke="#f3d27a" stroke-width="3.5" fill="#09090d"/><circle cx="798" cy="278" r="24" stroke="#d4af37" stroke-width="2"/><circle cx="798" cy="278" r="8" fill="#f3d27a"/>
   </svg>
 </div>
 
@@ -98,91 +70,36 @@ input[type=range]{width:100%;accent-color:#d4af37;height:26px;cursor:pointer}
     <div class="fld">
       <label>Car Brand</label>
       <select id="brand" onchange="C()">
-        <optgroup label="Popular Brands">
-          <option value="6.5">Maruti Suzuki</option>
-          <option value="7.5" selected>Hyundai</option>
-          <option value="7.8">Tata Motors</option>
-          <option value="6.8">Renault</option>
-          <option value="7.2">Nissan</option>
-          <option value="8.8">Honda</option>
-          <option value="9.2">Kia</option>
-          <option value="11.2">Mahindra</option>
-          <option value="8.0">Citroen</option>
-        </optgroup>
-        <optgroup label="Premium Brands">
-          <option value="12.5">Toyota</option>
-          <option value="13.0">Volkswagen</option>
-          <option value="13.5">Skoda</option>
-          <option value="14.2">MG Motor</option>
-          <option value="18.5">Jeep</option>
-          <option value="22.0">BYD</option>
-        </optgroup>
-        <optgroup label="Luxury & Sports">
-          <option value="44.0">Audi</option>
-          <option value="48.0">BMW</option>
-          <option value="52.0">Mercedes-Benz</option>
-          <option value="54.0">Volvo</option>
-          <option value="58.0">Lexus</option>
-          <option value="62.0">Jaguar</option>
-          <option value="78.0">Land Rover</option>
-          <option value="95.0">Porsche</option>
-        </optgroup>
+        <optgroup label="Popular"><option value="6.5">Maruti Suzuki</option><option value="7.5" selected>Hyundai</option><option value="7.8">Tata Motors</option><option value="6.8">Renault</option><option value="7.2">Nissan</option><option value="8.8">Honda</option><option value="9.2">Kia</option><option value="11.2">Mahindra</option></optgroup>
+        <optgroup label="Premium"><option value="12.5">Toyota</option><option value="13.0">Volkswagen</option><option value="13.5">Skoda</option><option value="14.2">MG Motor</option><option value="18.5">Jeep</option><option value="22.0">BYD</option></optgroup>
+        <optgroup label="Luxury"><option value="44.0">Audi</option><option value="48.0">BMW</option><option value="52.0">Mercedes-Benz</option><option value="54.0">Volvo</option><option value="58.0">Lexus</option><option value="62.0">Jaguar</option><option value="78.0">Land Rover</option><option value="95.0">Porsche</option></optgroup>
       </select>
     </div>
     <div class="fld">
       <label>Body Type</label>
       <select id="bodyType" onchange="C()">
-        <option value="0.9">Hatchback</option>
-        <option value="1.0" selected>Sedan</option>
-        <option value="1.18">SUV / MUV</option>
-        <option value="1.35">Luxury Coupe</option>
+        <option value="0.9">Hatchback</option><option value="1.0" selected>Sedan</option><option value="1.18">SUV / MUV</option><option value="1.35">Luxury Coupe</option>
       </select>
     </div>
   </div>
 
   <div class="row">
-    <div class="fld">
-      <label>Kilometers</label>
-      <input type="number" id="km" value="35000" min="0" step="1000" oninput="C()" onchange="C()">
-    </div>
-    <div class="fld">
-      <label>Vehicle Age <b id="ageTxt">3 Years</b></label>
-      <input type="range" id="age" min="0" max="15" value="3" oninput="C()" onchange="C()">
-    </div>
+    <div class="fld"><label>Kilometers</label><input type="number" id="km" value="35000" min="0" step="1000" oninput="C()"></div>
+    <div class="fld"><label>Age <b id="ageTxt">3 Yrs</b></label><input type="range" id="age" min="0" max="15" value="3" oninput="C()"></div>
   </div>
 
-  <div class="fld">
-    <label>Fuel Type</label>
-    <div class="pills">
-      <button type="button" class="pill on" onclick="P('fuel',0,this)">⛽ Petrol</button>
-      <button type="button" class="pill" onclick="P('fuel',0.08,this)">🛢️ Diesel</button>
-      <button type="button" class="pill" onclick="P('fuel',0.12,this)">⚡ EV / Hybrid</button>
-    </div>
-  </div>
+  <div class="fld"><label>Fuel Type</label><div class="pills"><button type="button" class="pill on" onclick="P('fuel',0,this)">⛽ Petrol</button><button type="button" class="pill" onclick="P('fuel',0.08,this)">🛢️ Diesel</button><button type="button" class="pill" onclick="P('fuel',0.12,this)">⚡ EV/Hybrid</button></div></div>
+  <div class="fld"><label>Transmission</label><div class="pills"><button type="button" class="pill on" onclick="P('trans',0,this)">⚙️ Manual</button><button type="button" class="pill" onclick="P('trans',0.12,this)">✨ Automatic</button></div></div>
+  <div class="fld"><label>Ownership</label><div class="pills"><button type="button" class="pill on" onclick="P('own',0,this)">1st Owner</button><button type="button" class="pill" onclick="P('own',0.08,this)">2nd Owner</button><button type="button" class="pill" onclick="P('own',0.16,this)">3rd+ Owner</button></div></div>
+  <div class="fld"><label>Condition</label><div class="pills"><button type="button" class="pill on" onclick="P('cond',0.05,this)">🌟 Showroom</button><button type="button" class="pill" onclick="P('cond',0,this)">👍 Good</button><button type="button" class="pill" onclick="P('cond',-0.1,this)">🔧 Fair</button></div></div>
 
-  <div class="fld">
-    <label>Transmission</label>
-    <div class="pills">
-      <button type="button" class="pill on" onclick="P('trans',0,this)">⚙️ Manual</button>
-      <button type="button" class="pill" onclick="P('trans',0.12,this)">✨ Automatic</button>
-    </div>
-  </div>
+  <button type="button" class="btn" onclick="C()">✦ Calculate Fair Market Value</button>
 
-  <div class="fld">
-    <label>Ownership History</label>
-    <div class="pills">
-      <button type="button" class="pill on" onclick="P('own',0,this)">1st Owner</button>
-      <button type="button" class="pill" onclick="P('own',0.08,this)">2nd Owner</button>
-      <button type="button" class="pill" onclick="P('own',0.16,this)">3rd+ Owner</button>
-    </div>
+  <div class="res">
+    <div style="font-size:10px;color:#f3d27a;font-weight:700;letter-spacing:.08em">ESTIMATED FAIR MARKET VALUE</div>
+    <div class="price" id="pMain">₹ 6.38 Lakhs</div>
+    <div class="chips"><span>Random Forest: <b id="pRf">₹ 6.30L</b></span><span>Neural Network: <b id="pAnn">₹ 6.46L</b></span></div>
   </div>
-
-  <div class="fld">
-    <label>Vehicle Condition</label>
-    <div class="pills">
-      <button type="button" class="pill on" onclick="P('cond',0.05,this)">🌟 Showroom</button>
-      <button type="button" class="pill" onclick="P('cond',0,this)">👍 Good</button>
-      <button type="button" class="pill" onclick="P('cond',-0.1,this)">🔧 Fair</button>
-    </div>
-  </div>
-
+</div>
+</body>
+</html>
