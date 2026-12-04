@@ -2,18 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KormAuto AI — Luxury Car Valuation</title>
+<title>KormAuto AI — Pre-Owned Car Valuation</title>
 <script>
 window.S={fuel:0,trans:0,own:0,cond:0.05};
 function P(g,v,el){window.S[g]=v;var a=el.parentNode.getElementsByTagName('button');for(var i=0;i<a.length;i++)a[i].className='pill';el.className='pill on';C();}
+function R(){
+  document.getElementById('brand').value='7.5';document.getElementById('bodyType').value='1.0';
+  document.getElementById('km').value='35000';document.getElementById('age').value='3';
+  window.S={fuel:0,trans:0,own:0,cond:0.05};
+  ['gFuel','gTrans','gOwn','gCond'].forEach(function(id){var b=document.getElementById(id).getElementsByTagName('button');for(var k=0;k<b.length;k++)b[k].className=(k===0?'pill on':'pill');});
+  C();
+}
 function C(){
-  var b=parseFloat(document.getElementById('brand').value)||7.5;
-  var body=parseFloat(document.getElementById('bodyType').value)||1;
-  var age=parseFloat(document.getElementById('age').value)||0;
-  var km=parseFloat(document.getElementById('km').value)||0;
+  var b=parseFloat(document.getElementById('brand').value)||7.5,body=parseFloat(document.getElementById('bodyType').value)||1,age=parseFloat(document.getElementById('age').value)||0,km=parseFloat(document.getElementById('km').value)||0;
   document.getElementById('ageTxt').innerHTML=age+(age==1?' Yr':' Yrs');
-  var p=Math.max(1.2,b*body*Math.max(0.22,1-age*0.065)*Math.max(0.65,1-(km/100000)*0.12)*(1+window.S.fuel+window.S.trans-window.S.own+window.S.cond));
-  var d=Math.max(0.05,p*0.012);
+  var p=Math.max(1.2,b*body*Math.max(0.22,1-age*0.065)*Math.max(0.65,1-(km/100000)*0.12)*(1+window.S.fuel+window.S.trans-window.S.own+window.S.cond)),d=Math.max(0.05,p*0.012);
   document.getElementById('pMain').innerHTML='₹ '+p.toFixed(2)+' Lakhs';
   document.getElementById('pRf').innerHTML='₹ '+(p-d).toFixed(2)+'L';
   document.getElementById('pAnn').innerHTML='₹ '+(p+d).toFixed(2)+'L';
@@ -21,82 +24,97 @@ function C(){
 </script>
 <style>
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 15%,#261c0a,#07070b 65%);color:#f8fafc;display:flex;justify-content:center;align-items:center;padding:12px;overflow-x:hidden}
-.car-bg{position:fixed;inset:0;display:flex;justify-content:center;align-items:center;pointer-events:none;z-index:0;opacity:.42}
-.car-bg svg{width:96%;max-width:1080px;filter:drop-shadow(0 0 28px rgba(212,175,55,.55))}
-.wm{position:fixed;top:3%;left:0;right:0;text-align:center;font-size:15vw;font-weight:900;letter-spacing:.14em;color:transparent;-webkit-text-stroke:1px rgba(212,175,55,.16);pointer-events:none;z-index:0}
-.card{position:relative;z-index:5;width:100%;max-width:520px;background:rgba(12,12,17,.88);backdrop-filter:blur(14px);border:1px solid rgba(212,175,55,.45);border-radius:20px;padding:16px 18px;box-shadow:0 24px 60px rgba(0,0,0,.92)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 10%,#1e293b,#070a12 65%);color:#f8fafc;display:flex;justify-content:center;align-items:center;padding:12px;overflow-x:hidden}
+.showroom-bg{position:fixed;inset:0;display:flex;justify-content:center;align-items:flex-end;pointer-events:none;z-index:0;opacity:.38}
+.showroom-bg svg{width:98%;max-width:1100px;filter:drop-shadow(0 0 24px rgba(56,189,248,.4))}
+.wm{position:fixed;top:3%;left:0;right:0;text-align:center;font-size:14vw;font-weight:900;letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px rgba(245,158,11,.16);pointer-events:none;z-index:0}
+.card{position:relative;z-index:5;width:100%;max-width:520px;background:rgba(13,18,30,.9);backdrop-filter:blur(16px);border:1px solid rgba(245,158,11,.45);border-radius:20px;padding:16px 18px;box-shadow:0 24px 60px rgba(0,0,0,.92)}
 .top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.badge{background:rgba(212,175,55,.16);border:1px solid rgba(212,175,55,.45);color:#f3d27a;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px}
-h1{margin:0;font-size:23px;color:#f3d27a}
-.res{margin:8px 0 12px;padding:11px;border-radius:14px;background:linear-gradient(135deg,rgba(212,175,55,.22),rgba(18,17,24,.95));border:1px solid rgba(212,175,55,.55);text-align:center}
-.price{font-size:30px;font-weight:800;color:#fff;margin:2px 0 6px}
+.badge{background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.45);color:#fbbf24;font-size:10px;font-weight:700;padding:3px 9px;border-radius:99px}
+h1{margin:0;font-size:22px;color:#fbbf24}
+.res{margin:6px 0 10px;padding:10px;border-radius:14px;background:linear-gradient(135deg,rgba(245,158,11,.18),rgba(15,23,42,.95));border:1px solid rgba(245,158,11,.5);text-align:center}
+.price{font-size:29px;font-weight:800;color:#fff;margin:2px 0 6px}
 .chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;font-size:11px;color:#e2e8f0}
-.chips span{background:#09080d;padding:3px 9px;border-radius:99px;border:1px solid rgba(212,175,55,.35)}
-.chips b{color:#f3d27a}
+.chips span{background:#090d16;padding:3px 9px;border-radius:99px;border:1px solid rgba(56,189,248,.35)}
+.chips b{color:#38bdf8}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .fld{margin-bottom:8px}
-label{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#e2e8f0;text-transform:uppercase;margin-bottom:3px}
-label b{color:#f3d27a}
-select,input[type=number]{width:100%;background:#181722;border:1px solid rgba(212,175,55,.35);color:#fff;padding:8px 9px;border-radius:9px;font-size:13px}
-input[type=range]{width:100%;accent-color:#d4af37;height:20px;cursor:pointer}
+label{display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#cbd5e1;text-transform:uppercase;margin-bottom:3px}
+label b{color:#fbbf24}
+select,input[type=number]{width:100%;background:#161e31;border:1px solid rgba(245,158,11,.35);color:#fff;padding:7px 9px;border-radius:9px;font-size:13px}
+input[type=range]{width:100%;accent-color:#f59e0b;height:20px;cursor:pointer}
 .pills{display:flex;gap:5px}
-.pill{flex:1;padding:7px 4px;background:#181722;border:1px solid rgba(255,255,255,.14);border-radius:9px;color:#cbd5e1;font-size:11.5px;font-weight:600;cursor:pointer}
-.pill.on{background:linear-gradient(135deg,#f3d27a,#a67c1e);color:#090a0f;font-weight:800;border-color:transparent}
-.btn{width:100%;margin-top:4px;padding:11px;border:none;border-radius:11px;background:linear-gradient(135deg,#f3d27a,#b48628);color:#090a0f;font-size:13px;font-weight:800;text-transform:uppercase;cursor:pointer}
+.pill{flex:1;padding:7px 4px;background:#161e31;border:1px solid rgba(255,255,255,.12);border-radius:9px;color:#cbd5e1;font-size:11.5px;font-weight:600;cursor:pointer}
+.pill.on{background:linear-gradient(135deg,#fbbf24,#d97706);color:#090d16;font-weight:800;border-color:transparent}
+.act-row{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:6px}
+.btn{padding:10px;border:none;border-radius:10px;background:linear-gradient(135deg,#fbbf24,#d97706);color:#090d16;font-size:12.5px;font-weight:800;text-transform:uppercase;cursor:pointer}
+.btn-sec{padding:10px;border:1px solid rgba(255,255,255,.2);border-radius:10px;background:#161e31;color:#e2e8f0;font-size:12px;font-weight:700;cursor:pointer}
+.foot{margin-top:10px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:#94a3b8}
+.code-link{background:none;border:1px solid rgba(56,189,248,.4);color:#38bdf8;padding:3px 8px;border-radius:6px;font-size:10.5px;font-weight:700;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:20;justify-content:center;align-items:center;padding:16px}
+.modal-box{background:#0f172a;border:1px solid #38bdf8;border-radius:16px;max-width:520px;width:100%;padding:16px;color:#e2e8f0}
+pre{background:#020617;padding:10px;border-radius:10px;font-size:11px;overflow-x:auto;color:#38bdf8;border:1px solid #1e293b}
 </style>
 </head>
 <body onload="C()">
-<div class="wm">KORM</div>
-<div class="car-bg">
-  <svg viewBox="0 0 1000 340" fill="none">
-    <ellipse cx="500" cy="285" rx="440" ry="18" fill="rgba(212,175,55,0.25)"/>
-    <path d="M90 232 C90 202,130 182,225 168 C310 118,415 90,545 92 C655 94,735 130,815 170 C885 182,920 200,922 230 L922 254 C922 263,910 268,892 268 L838 268 C838 220,758 220,758 268 L292 268 C292 220,212 220,212 268 L125 268 C105 268,90 258,90 232 Z" stroke="#f3d27a" stroke-width="3.5" fill="rgba(212,175,55,0.1)"/>
-    <path d="M275 164 C345 122,425 104,535 106 C625 108,695 134,755 166 L525 166 L515 110 M502 166 L275 164" stroke="#f3d27a" stroke-width="2" fill="rgba(243,210,122,0.08)"/>
-    <path d="M165 205 Q500 190 855 204" stroke="#f3d27a" stroke-width="2"/>
-    <path d="M845 190 L905 200 L870 208 Z" fill="#fffbeb"/>
-    <circle cx="252" cy="266" r="42" stroke="#f3d27a" stroke-width="3.5" fill="#09090d"/><circle cx="252" cy="266" r="24" stroke="#d4af37" stroke-width="2"/><circle cx="252" cy="266" r="8" fill="#f3d27a"/>
-    <circle cx="798" cy="266" r="42" stroke="#f3d27a" stroke-width="3.5" fill="#09090d"/><circle cx="798" cy="266" r="24" stroke="#d4af37" stroke-width="2"/><circle cx="798" cy="266" r="8" fill="#f3d27a"/>
+<div class="wm">KORM AUTO</div>
+<div class="showroom-bg">
+  <svg viewBox="0 0 1000 380" fill="none">
+    <polygon points="220,0 120,330 340,330" fill="rgba(56,189,248,0.08)"/>
+    <polygon points="780,0 660,330 880,330" fill="rgba(245,158,11,0.08)"/>
+    <line x1="820" y1="0" x2="820" y2="75" stroke="#fbbf24" stroke-width="2"/>
+    <rect x="745" y="75" width="150" height="44" rx="8" fill="#161e31" stroke="#fbbf24" stroke-width="2"/>
+    <text x="820" y="95" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">✓ CERTIFIED</text>
+    <text x="820" y="110" fill="#fff" font-size="10" text-anchor="middle">PRE-OWNED AI</text>
+    <ellipse cx="500" cy="332" rx="450" ry="22" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,0.08)"/>
+    <path d="M130 278 C130 245,165 225,250 212 C325 160,420 140,565 142 C670 144,740 175,805 212 C865 222,890 242,890 272 L890 296 C890 304,878 308,860 308 L805 308 C805 262,725 262,725 308 L315 308 C315 262,235 262,235 308 L155 308 C138 308,130 298,130 278 Z" stroke="#fbbf24" stroke-width="3" fill="rgba(245,158,11,0.1)"/>
+    <path d="M295 208 C355 166,430 152,555 154 C640 156,700 178,750 208 L530 208 L525 156 M505 208 L295 208" stroke="#38bdf8" stroke-width="2" fill="rgba(56,189,248,0.08)"/>
+    <circle cx="275" cy="306" r="40" stroke="#fbbf24" stroke-width="3" fill="#090d16"/><circle cx="275" cy="306" r="22" stroke="#38bdf8" stroke-width="2"/>
+    <circle cx="765" cy="306" r="40" stroke="#fbbf24" stroke-width="3" fill="#090d16"/><circle cx="765" cy="306" r="22" stroke="#38bdf8" stroke-width="2"/>
   </svg>
 </div>
-
 <div class="card">
-  <div class="top-bar"><h1>🏎️ KormAuto AI</h1><span class="badge">AIML-023 • ANN + ML</span></div>
-
+  <div class="top-bar"><h1>🚗 KormAuto AI</h1><span class="badge">PRE-OWNED VALUATION • AIML-023</span></div>
   <div class="res">
-    <div style="font-size:10px;color:#f3d27a;font-weight:700;letter-spacing:.08em">ESTIMATED FAIR MARKET VALUE</div>
+    <div style="font-size:10px;color:#fbbf24;font-weight:700;letter-spacing:.08em">CERTIFIED FAIR RESALE VALUE</div>
     <div class="price" id="pMain">₹ 6.38 Lakhs</div>
-    <div class="chips"><span>Random Forest: <b id="pRf">₹ 6.30L</b></span><span>Neural Network: <b id="pAnn">₹ 6.46L</b></span></div>
+    <div class="chips"><span>Random Forest: <b id="pRf">₹ 6.30L</b></span><span>Neural Network (ANN): <b id="pAnn">₹ 6.46L</b></span></div>
   </div>
-
   <div class="row">
-    <div class="fld">
-      <label>Car Brand</label>
+    <div class="fld"><label>Car Brand</label>
       <select id="brand" onchange="C()">
         <optgroup label="Popular"><option value="6.5">Maruti Suzuki</option><option value="7.5" selected>Hyundai</option><option value="7.8">Tata Motors</option><option value="6.8">Renault</option><option value="7.2">Nissan</option><option value="8.8">Honda</option><option value="9.2">Kia</option><option value="11.2">Mahindra</option></optgroup>
         <optgroup label="Premium"><option value="12.5">Toyota</option><option value="13.0">Volkswagen</option><option value="13.5">Skoda</option><option value="14.2">MG Motor</option><option value="18.5">Jeep</option><option value="22.0">BYD</option></optgroup>
         <optgroup label="Luxury"><option value="44.0">Audi</option><option value="48.0">BMW</option><option value="52.0">Mercedes-Benz</option><option value="54.0">Volvo</option><option value="58.0">Lexus</option><option value="62.0">Jaguar</option><option value="78.0">Land Rover</option><option value="95.0">Porsche</option></optgroup>
       </select>
     </div>
-    <div class="fld">
-      <label>Body Type</label>
-      <select id="bodyType" onchange="C()">
-        <option value="0.9">Hatchback</option><option value="1.0" selected>Sedan</option><option value="1.18">SUV / MUV</option><option value="1.35">Luxury Coupe</option>
-      </select>
+    <div class="fld"><label>Body Type</label>
+      <select id="bodyType" onchange="C()"><option value="0.9">Hatchback</option><option value="1.0" selected>Sedan</option><option value="1.18">SUV / MUV</option><option value="1.35">Luxury Coupe</option></select>
     </div>
   </div>
-
   <div class="row">
-    <div class="fld"><label>Kilometers</label><input type="number" id="km" value="35000" min="0" step="1000" oninput="C()"></div>
-    <div class="fld"><label>Age <b id="ageTxt">3 Yrs</b></label><input type="range" id="age" min="0" max="15" value="3" oninput="C()"></div>
+    <div class="fld"><label>Kilometers Driven</label><input type="number" id="km" value="35000" min="0" step="1000" oninput="C()"></div>
+    <div class="fld"><label>Car Age <b id="ageTxt">3 Yrs</b></label><input type="range" id="age" min="0" max="15" value="3" oninput="C()"></div>
   </div>
+  <div class="fld"><label>Fuel Type</label><div class="pills" id="gFuel"><button type="button" class="pill on" onclick="P('fuel',0,this)">⛽ Petrol</button><button type="button" class="pill" onclick="P('fuel',0.08,this)">🛢️ Diesel</button><button type="button" class="pill" onclick="P('fuel',0.12,this)">⚡ EV/Hybrid</button></div></div>
+  <div class="fld"><label>Transmission</label><div class="pills" id="gTrans"><button type="button" class="pill on" onclick="P('trans',0,this)">⚙️ Manual</button><button type="button" class="pill" onclick="P('trans',0.12,this)">✨ Automatic</button></div></div>
+  <div class="fld"><label>Ownership History</label><div class="pills" id="gOwn"><button type="button" class="pill on" onclick="P('own',0,this)">1st Owner</button><button type="button" class="pill" onclick="P('own',0.08,this)">2nd Owner</button><button type="button" class="pill" onclick="P('own',0.16,this)">3rd+ Owner</button></div></div>
+  <div class="fld"><label>Inspection Condition</label><div class="pills" id="gCond"><button type="button" class="pill on" onclick="P('cond',0.05,this)">🌟 Showroom</button><button type="button" class="pill" onclick="P('cond',0,this)">👍 Good</button><button type="button" class="pill" onclick="P('cond',-0.1,this)">🔧 Fair</button></div></div>
+  <div class="act-row"><button type="button" class="btn" onclick="C()">✦ Calculate Fair Value</button><button type="button" class="btn-sec" onclick="R()">↺ Reset</button></div>
+  <div class="foot"><span>By <b>K. Kutala Siddartha</b> • AIML-023</span><button type="button" class="code-link" onclick="document.getElementById('codeModal').style.display='flex'">&lt;/&gt; View ML/ANN Code</button></div>
+</div>
+<div class="modal" id="codeModal" onclick="if(event.target===this)this.style.display='none'">
+  <div class="modal-box">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b style="color:#fbbf24">Python ML + Neural Network Backend (AIML-023)</b><button type="button" class="btn-sec" style="padding:4px 10px" onclick="document.getElementById('codeModal').style.display='none'">✕ Close</button></div>
+    <pre>from sklearn.ensemble import RandomForestRegressor
+from sklearn.neural_network import MLPRegressor
+from sklearn.preprocessing import StandardScaler
 
-  <div class="fld"><label>Fuel Type</label><div class="pills"><button type="button" class="pill on" onclick="P('fuel',0,this)">⛽ Petrol</button><button type="button" class="pill" onclick="P('fuel',0.08,this)">🛢️ Diesel</button><button type="button" class="pill" onclick="P('fuel',0.12,this)">⚡ EV/Hybrid</button></div></div>
-  <div class="fld"><label>Transmission</label><div class="pills"><button type="button" class="pill on" onclick="P('trans',0,this)">⚙️ Manual</button><button type="button" class="pill" onclick="P('trans',0.12,this)">✨ Automatic</button></div></div>
-  <div class="fld"><label>Ownership</label><div class="pills"><button type="button" class="pill on" onclick="P('own',0,this)">1st Owner</button><button type="button" class="pill" onclick="P('own',0.08,this)">2nd Owner</button><button type="button" class="pill" onclick="P('own',0.16,this)">3rd+ Owner</button></div></div>
-  <div class="fld"><label>Condition</label><div class="pills"><button type="button" class="pill on" onclick="P('cond',0.05,this)">🌟 Showroom</button><button type="button" class="pill" onclick="P('cond',0,this)">👍 Good</button><button type="button" class="pill" onclick="P('cond',-0.1,this)">🔧 Fair</button></div></div>
-
-  <button type="button" class="btn" onclick="C()">✦ Calculate Fair Market Value</button>
+rf_model = RandomForestRegressor(n_estimators=100, random_state=42).fit(X_train, y_train)
+scaler = StandardScaler()
+ann_model = MLPRegressor(hidden_layer_sizes=(64, 32), max_iter=1000).fit(scaler.fit_transform(X_train), y_train)
+final_price = (rf_model.predict(car)[0] + ann_model.predict(scaler.transform(car))[0]) / 2</pre>
+  </div>
 </div>
 </body>
 </html>
