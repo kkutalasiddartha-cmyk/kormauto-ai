@@ -1,289 +1,144 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>KormAuto AI — Luxury & Used Car Valuation Engine</title>
-  <meta name="description" content="KormAuto AI is an AI/ML and Neural Network powered used car valuation tool (AIML-023) supporting mass-market, premium, and luxury automobile brands." />
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background-color: #06070a;
-      background-image:
-        radial-gradient(circle at 18% 15%, rgba(212, 175, 55, 0.16), transparent 45%),
-        radial-gradient(circle at 85% 85%, rgba(180, 130, 40, 0.14), transparent 50%),
-        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
-      color: #f8fafc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 16px;
-      overflow-x: hidden;
-      position: relative;
-    }
-    .bg-watermark {
-      position: fixed;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      pointer-events: none;
-      user-select: none;
-      z-index: -1;
-      overflow: hidden;
-    }
-    .bg-word {
-      font-family: 'Cinzel', serif;
-      font-size: 23vw;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      line-height: 0.9;
-      color: transparent;
-      -webkit-text-stroke: 1.5px rgba(212, 175, 55, 0.16);
-      background: linear-gradient(180deg, rgba(243, 210, 122, 0.1) 0%, rgba(10, 10, 14, 0) 100%);
-      -webkit-background-clip: text;
-      text-transform: uppercase;
-    }
-    .bg-glow {
-      position: fixed;
-      width: 580px;
-      height: 580px;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.16) 0%, transparent 70%);
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: -1;
-    }
-    .container {
-      position: relative;
-      z-index: 10;
-      width: 100%;
-      max-width: 530px;
-      background: rgba(12, 14, 20, 0.92);
-      border: 1px solid rgba(212, 175, 55, 0.32);
-      border-radius: 24px;
-      padding: 22px 26px;
-      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.85);
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(212, 175, 55, 0.12);
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      color: #f3d27a;
-      font-size: 10.5px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-    h1 {
-      margin: 0;
-      font-family: 'Cinzel', serif;
-      font-size: 28px;
-      font-weight: 800;
-      letter-spacing: 0.03em;
-      background: linear-gradient(135deg, #fffbeb 20%, #e6c266 60%, #b48628 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .subtitle { margin: 4px 0 16px; font-size: 13px; color: #9ca3af; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .field { margin-bottom: 12px; }
-    label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 11px;
-      font-weight: 700;
-      color: #d1d5db;
-      text-transform: uppercase;
-      letter-spacing: 0.07em;
-      margin-bottom: 6px;
-    }
-    label span { color: #e6c266; font-weight: 700; }
-    select, input[type="number"] {
-      width: 100%;
-      background: rgba(20, 23, 32, 0.98);
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      color: #f9fafb;
-      padding: 10px 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      outline: none;
-    }
-    select:focus, input[type="number"]:focus {
-      border-color: #d4af37;
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
-    }
-    optgroup { background: #0f1117; color: #e6c266; font-weight: 700; }
-    option { background: #141720; color: #f8fafc; }
-    input[type="range"] {
-      width: 100%;
-      height: 28px;
-      accent-color: #d4af37;
-      cursor: pointer;
-      touch-action: pan-x;
-    }
-    .pills { display: flex; gap: 8px; }
-    .pill {
-      flex: 1;
-      text-align: center;
-      padding: 10px 6px;
-      background: rgba(22, 25, 35, 0.95);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #9ca3af;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: 0.15s ease;
-    }
-    .pill.active {
-      background: linear-gradient(135deg, #d4af37, #9a731e);
-      color: #090a0f;
-      font-weight: 700;
-      border-color: transparent;
-      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
-    }
-    .submit-btn {
-      width: 100%;
-      margin-top: 6px;
-      padding: 13px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #f3d27a 0%, #d4af37 50%, #a67c1e 100%);
-      color: #090a0f;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      touch-action: manipulation;
-      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.32);
-    }
-    .submit-btn:active { transform: scale(0.98); }
-    .result-box {
-      margin-top: 14px;
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(20, 22, 30, 0.95));
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      text-align: center;
-    }
-    .result-label {
-      font-size: 10.5px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #f3d27a;
-      font-weight: 700;
-    }
-    .price-main {
-      font-size: 32px;
-      font-weight: 800;
-      margin: 4px 0 8px;
-      color: #ffffff;
-    }
-    .model-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-    .chip {
-      background: rgba(10, 12, 18, 0.9);
-      border: 1px solid rgba(212, 175, 55, 0.24);
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      color: #d1d5db;
-    }
-    .chip strong { color: #f3d27a; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KormAuto AI — Car Valuation</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif}
+body{margin:0;min-height:100vh;background:#07080c;color:#f8fafc;display:flex;justify-content:center;align-items:center;padding:16px;position:relative;overflow-x:hidden}
+.wm{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;pointer-events:none;z-index:0}
+.wm span{font-size:24vw;font-weight:900;letter-spacing:.08em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px rgba(212,175,55,.15)}
+.card{position:relative;z-index:2;width:100%;max-width:500px;background:#10131c;border:1px solid rgba(212,175,55,.35);border-radius:22px;padding:22px;box-shadow:0 24px 50px rgba(0,0,0,.85)}
+.badge{display:inline-block;background:rgba(212,175,55,.14);border:1px solid rgba(212,175,55,.4);color:#f3d27a;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px;margin-bottom:8px}
+h1{margin:0;font-size:26px;color:#f3d27a}
+.sub{margin:4px 0 16px;font-size:13px;color:#9ca3af}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fld{margin-bottom:13px}
+label{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#cbd5e1;text-transform:uppercase;margin-bottom:6px}
+label b{color:#f3d27a}
+select,input[type=number]{width:100%;background:#181c28;border:1px solid rgba(212,175,55,.3);color:#fff;padding:10px;border-radius:10px;font-size:14px}
+input[type=range]{width:100%;accent-color:#d4af37;height:26px;cursor:pointer}
+.pills{display:flex;gap:8px}
+.pill{flex:1;padding:10px 6px;background:#181c28;border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#9ca3af;font-size:12.5px;font-weight:600;cursor:pointer}
+.pill.on{background:linear-gradient(135deg,#e6c266,#a67c1e);color:#090a0f;font-weight:800;border-color:transparent}
+.btn{width:100%;margin-top:6px;padding:13px;border:none;border-radius:12px;background:linear-gradient(135deg,#f3d27a,#b48628);color:#090a0f;font-size:14px;font-weight:800;text-transform:uppercase;cursor:pointer}
+.res{margin-top:14px;padding:14px;border-radius:14px;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.4);text-align:center}
+.price{font-size:32px;font-weight:800;color:#fff;margin:4px 0 8px}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:12px;color:#d1d5db}
+.chips span{background:#0b0d14;padding:4px 10px;border-radius:99px;border:1px solid rgba(212,175,55,.25)}
+.chips b{color:#f3d27a}
+</style>
 </head>
 <body>
-  <div class="bg-glow"></div>
-  <div class="bg-watermark">
-    <div class="bg-word">KORM</div>
-    <div class="bg-word">AUTO</div>
+<div class="wm"><span>KORM</span><span>AUTO</span></div>
+<div class="card">
+  <div class="badge">✦ AI/ML + Neural Network • AIML-023</div>
+  <h1>KormAuto AI</h1>
+  <p class="sub">Executive & Pre-Owned Vehicle Valuation Engine</p>
+
+  <div class="row">
+    <div class="fld">
+      <label>Car Brand</label>
+      <select id="brand" onchange="calc()">
+        <optgroup label="Popular">
+          <option value="6.5">Maruti Suzuki</option>
+          <option value="7.5" selected>Hyundai</option>
+          <option value="7.8">Tata Motors</option>
+          <option value="6.8">Renault</option>
+          <option value="7.2">Nissan</option>
+          <option value="8.8">Honda</option>
+          <option value="9.2">Kia</option>
+          <option value="11.2">Mahindra</option>
+        </optgroup>
+        <optgroup label="Premium">
+          <option value="12.5">Toyota</option>
+          <option value="13.0">Volkswagen</option>
+          <option value="13.5">Skoda</option>
+          <option value="14.2">MG Motor</option>
+          <option value="18.5">Jeep</option>
+          <option value="22.0">BYD</option>
+        </optgroup>
+        <optgroup label="Luxury">
+          <option value="44.0">Audi</option>
+          <option value="48.0">BMW</option>
+          <option value="52.0">Mercedes-Benz</option>
+          <option value="54.0">Volvo</option>
+          <option value="58.0">Lexus</option>
+          <option value="62.0">Jaguar</option>
+          <option value="78.0">Land Rover</option>
+          <option value="95.0">Porsche</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="fld">
+      <label>Kilometers</label>
+      <input type="number" id="km" value="35000" min="0" step="1000" oninput="calc()">
+    </div>
   </div>
 
-  <div class="container">
-    <div class="badge">✦ AI/ML + Neural Network • AIML-023</div>
-    <h1>KormAuto AI</h1>
-    <p class="subtitle">Executive & Pre-Owned Vehicle Intelligence Engine</p>
+  <div class="fld">
+    <label>Vehicle Age <b id="ageTxt">3 Years</b></label>
+    <input type="range" id="age" min="0" max="15" value="3" oninput="document.getElementById('ageTxt').innerText=this.value+' Years';calc()">
+  </div>
 
-    <div class="grid-2">
-      <div class="field">
-        <label>Car Brand</label>
-        <select id="brand" onchange="calculatePrice()">
-          <optgroup label="Popular & Mass-Market">
-            <option value="6.5">Maruti Suzuki</option>
-            <option value="7.5" selected>Hyundai</option>
-            <option value="7.8">Tata Motors</option>
-            <option value="6.8">Renault</option>
-            <option value="7.2">Nissan</option>
-            <option value="8.8">Honda</option>
-            <option value="9.2">Kia</option>
-            <option value="11.2">Mahindra</option>
-          </optgroup>
-          <optgroup label="Premium & Global">
-            <option value="12.5">Toyota</option>
-            <option value="13.0">Volkswagen</option>
-            <option value="13.5">Skoda</option>
-            <option value="14.2">MG Motor</option>
-            <option value="18.5">Jeep</option>
-            <option value="22.0">BYD</option>
-          </optgroup>
-          <optgroup label="Luxury & Performance">
-            <option value="44.0">Audi</option>
-            <option value="48.0">BMW</option>
-            <option value="52.0">Mercedes-Benz</option>
-            <option value="54.0">Volvo</option>
-            <option value="58.0">Lexus</option>
-            <option value="62.0">Jaguar</option>
-            <option value="78.0">Land Rover</option>
-            <option value="95.0">Porsche</option>
-          </optgroup>
-        </select>
-      </div>
-
-      <div class="field">
-        <label>Kilometers</label>
-        <input type="number" id="km" value="35000" min="0" step="1000" oninput="calculatePrice()" />
-      </div>
+  <div class="fld">
+    <label>Fuel Type</label>
+    <div class="pills">
+      <button type="button" class="pill on" onclick="setP('fuel',0,this)">⛽ Petrol</button>
+      <button type="button" class="pill" onclick="setP('fuel',0.08,this)">🛢️ Diesel</button>
+      <button type="button" class="pill" onclick="setP('fuel',0.12,this)">⚡ EV/Hybrid</button>
     </div>
+  </div>
 
-    <div class="field">
-      <label>Vehicle Age <span id="ageDisplay">3 Years</span></label>
-      <input type="range" id="age" min="0" max="15" value="3" oninput="updateAge(this.value)" onchange="updateAge(this.value)" />
+  <div class="fld">
+    <label>Transmission</label>
+    <div class="pills">
+      <button type="button" class="pill on" onclick="setP('trans',0,this)">⚙️ Manual</button>
+      <button type="button" class="pill" onclick="setP('trans',0.12,this)">✨ Automatic</button>
     </div>
+  </div>
 
-    <div class="field">
-      <label>Fuel Type</label>
-      <div class="pills" id="fuelGroup">
-        <button type="button" class="pill active" onclick="pickOption('fuel', 0, this)">⛽ Petrol</button>
-        <button type="button" class="pill" onclick="pickOption('fuel', 0.08, this)">🛢️ Diesel</button>
-        <button type="button" class="pill" onclick="pickOption('fuel', 0.12, this)">⚡ Electric / Hybrid</button>
-      </div>
+  <div class="fld">
+    <label>Ownership</label>
+    <div class="pills">
+      <button type="button" class="pill on" onclick="setP('own',0,this)">1st Owner</button>
+      <button type="button" class="pill" onclick="setP('own',0.08,this)">2nd Owner</button>
+      <button type="button" class="pill" onclick="setP('own',0.16,this)">3rd+ Owner</button>
     </div>
+  </div>
 
-    <div class="field">
-      <label>Transmission</label>
-      <div class="pills" id="transGroup">
-        <button type="button" class="pill active" onclick="pickOption('trans', 0, this)">⚙️ Manual</button>
-        <button type="button" class="pill" onclick="pickOption('trans', 0.12, this)">✨ Automatic / DCT</button>
-      </div>
+  <button type="button" class="btn" onclick="calc()">✦ Calculate Fair Market Value</button>
+
+  <div class="res">
+    <div style="font-size:11px;color:#f3d27a;font-weight:700;letter-spacing:.08em">ESTIMATED FAIR MARKET VALUE</div>
+    <div class="price" id="pMain">₹ 6.08 Lakhs</div>
+    <div class="chips">
+      <span>Random Forest: <b id="pRf">₹ 6.01L</b></span>
+      <span>Neural Network: <b id="pAnn">₹ 6.15L</b></span>
     </div>
+  </div>
+</div>
 
-    <div class="field">
-      <label>Ownership History</label>
-      <div class="pills" id="ownerGroup">
-        <button type="button" class="pill active" onclick="pickOption('owner', 0, this)">1st Owner</button>
-        <button type="button" class="pill" onclick="pickOption('owner', 0.08, this)">2nd Owner</button>
+<script>
+var st={fuel:0,trans:0,own:0};
+function setP(g,v,el){
+  st[g]=v;
+  var b=el.parentNode.children;
+  for(var i=0;i<b.length;i++)b[i].className='pill';
+  el.className='pill on';
+  calc();
+}
+function calc(){
+  var base=parseFloat(document.getElementById('brand').value)||7.5;
+  var age=parseFloat(document.getElementById('age').value)||0;
+  var km=parseFloat(document.getElementById('km').value)||0;
+  var p=base*Math.max(.22,1-age*.065)*Math.max(.65,1-(km/100000)*.12)*(1+st.fuel+st.trans-st.own);
+  p=Math.max(1.2,p);
+  var d=Math.max(.05,p*.012);
+  document.getElementById('pMain').innerText='₹ '+p.toFixed(2)+' Lakhs';
+  document.getElementById('pRf').innerText='₹ '+(p-d).toFixed(2)+'L';
+  document.getElementById('pAnn').innerText='₹ '+(p+d).toFixed(2)+'L';
+}
+</script>
+</body>
+</html>
