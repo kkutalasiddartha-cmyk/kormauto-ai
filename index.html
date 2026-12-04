@@ -7,7 +7,7 @@
   <meta name="description" content="KormAuto AI is an AI/ML and Neural Network powered used car valuation tool (AIML-023) supporting mass-market, premium, and luxury automobile brands." />
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+    * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       min-height: 100vh;
@@ -35,7 +35,7 @@
       align-items: center;
       pointer-events: none;
       user-select: none;
-      z-index: 0;
+      z-index: -1;
       overflow: hidden;
     }
     .bg-word {
@@ -59,17 +59,15 @@
       left: 50%;
       transform: translate(-50%, -50%);
       pointer-events: none;
-      z-index: 0;
+      z-index: -1;
     }
     .container {
       position: relative;
-      z-index: 1;
+      z-index: 10;
       width: 100%;
       max-width: 530px;
-      background: rgba(12, 14, 20, 0.86);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(12, 14, 20, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.32);
       border-radius: 24px;
       padding: 22px 26px;
       box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.85);
@@ -115,7 +113,7 @@
     label span { color: #e6c266; font-weight: 700; }
     select, input[type="number"] {
       width: 100%;
-      background: rgba(20, 23, 32, 0.95);
+      background: rgba(20, 23, 32, 0.98);
       border: 1px solid rgba(212, 175, 55, 0.25);
       color: #f9fafb;
       padding: 10px 12px;
@@ -130,20 +128,26 @@
     }
     optgroup { background: #0f1117; color: #e6c266; font-weight: 700; }
     option { background: #141720; color: #f8fafc; }
-    input[type="range"] { width: 100%; accent-color: #d4af37; cursor: pointer; }
+    input[type="range"] {
+      width: 100%;
+      height: 28px;
+      accent-color: #d4af37;
+      cursor: pointer;
+      touch-action: pan-x;
+    }
     .pills { display: flex; gap: 8px; }
     .pill {
       flex: 1;
       text-align: center;
-      padding: 9px 6px;
-      background: rgba(22, 25, 35, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 10px 6px;
+      background: rgba(22, 25, 35, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 12px;
       font-size: 12.5px;
       font-weight: 600;
       color: #9ca3af;
       cursor: pointer;
-      user-select: none;
+      touch-action: manipulation;
       transition: 0.15s ease;
     }
     .pill.active {
@@ -166,22 +170,17 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       cursor: pointer;
+      touch-action: manipulation;
       box-shadow: 0 8px 22px rgba(212, 175, 55, 0.32);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
-    .submit-btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 12px 26px rgba(212, 175, 55, 0.45);
-    }
-    .submit-btn:active { transform: scale(0.99); }
+    .submit-btn:active { transform: scale(0.98); }
     .result-box {
       margin-top: 14px;
       padding: 14px 16px;
       border-radius: 16px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(20, 22, 30, 0.92));
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(20, 22, 30, 0.95));
       border: 1px solid rgba(212, 175, 55, 0.4);
       text-align: center;
-      transition: 0.2s ease;
     }
     .result-label {
       font-size: 10.5px;
@@ -198,7 +197,7 @@
     }
     .model-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
     .chip {
-      background: rgba(10, 12, 18, 0.85);
+      background: rgba(10, 12, 18, 0.9);
       border: 1px solid rgba(212, 175, 55, 0.24);
       padding: 4px 11px;
       border-radius: 999px;
@@ -223,7 +222,7 @@
     <div class="grid-2">
       <div class="field">
         <label>Car Brand</label>
-        <select id="brand">
+        <select id="brand" onchange="calculatePrice()">
           <optgroup label="Popular & Mass-Market">
             <option value="6.5">Maruti Suzuki</option>
             <option value="7.5" selected>Hyundai</option>
@@ -257,43 +256,34 @@
 
       <div class="field">
         <label>Kilometers</label>
-        <input type="number" id="km" value="35000" min="0" step="1000" />
+        <input type="number" id="km" value="35000" min="0" step="1000" oninput="calculatePrice()" />
       </div>
     </div>
 
     <div class="field">
       <label>Vehicle Age <span id="ageDisplay">3 Years</span></label>
-      <input type="range" id="age" min="0" max="15" value="3" />
+      <input type="range" id="age" min="0" max="15" value="3" oninput="updateAge(this.value)" onchange="updateAge(this.value)" />
     </div>
 
     <div class="field">
       <label>Fuel Type</label>
-      <div class="pills" data-group="fuel">
-        <div class="pill active" data-val="0">⛽ Petrol</div>
-        <div class="pill" data-val="0.08">🛢️ Diesel</div>
-        <div class="pill" data-val="0.12">⚡ Electric / Hybrid</div>
+      <div class="pills" id="fuelGroup">
+        <button type="button" class="pill active" onclick="pickOption('fuel', 0, this)">⛽ Petrol</button>
+        <button type="button" class="pill" onclick="pickOption('fuel', 0.08, this)">🛢️ Diesel</button>
+        <button type="button" class="pill" onclick="pickOption('fuel', 0.12, this)">⚡ Electric / Hybrid</button>
       </div>
     </div>
 
     <div class="field">
       <label>Transmission</label>
-      <div class="pills" data-group="trans">
-        <div class="pill active" data-val="0">⚙️ Manual</div>
-        <div class="pill" data-val="0.12">✨ Automatic / DCT</div>
+      <div class="pills" id="transGroup">
+        <button type="button" class="pill active" onclick="pickOption('trans', 0, this)">⚙️ Manual</button>
+        <button type="button" class="pill" onclick="pickOption('trans', 0.12, this)">✨ Automatic / DCT</button>
       </div>
     </div>
 
     <div class="field">
       <label>Ownership History</label>
-      <div class="pills" data-group="owner">
-        <div class="pill active" data-val="0">1st Owner</div>
-        <div class="pill" data-val="0.08">2nd Owner</div>
-        <div class="pill" data-val="0.16">3rd+ Owner</div>
-      </div>
-    </div>
-
-    <button type="button" class="submit-btn" id="predictBtn">✦ Calculate Fair Market Value</button>
-
-    <div class="result-box" id="resultBox">
-      <div class="result-label">Estimated Fair Market Value</div>
-      <div class="price-main" id="avgPrice">₹ 6.08 Lakhs</div>
+      <div class="pills" id="ownerGroup">
+        <button type="button" class="pill active" onclick="pickOption('owner', 0, this)">1st Owner</button>
+        <button type="button" class="pill" onclick="pickOption('owner', 0.08, this)">2nd Owner</button>
