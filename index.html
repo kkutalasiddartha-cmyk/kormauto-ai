@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>KormAuto AI — Luxury & Used Car Valuation Engine</title>
   <meta name="description" content="KormAuto AI is an AI/ML and Neural Network powered used car valuation tool (AIML-023) supporting mass-market, premium, and luxury automobile brands." />
-  <meta name="keywords" content="KormAuto AI, KormAuto, Korm Project, Used Car Price Predictor, Luxury Car Valuation, AI ML Car Price" />
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
@@ -23,12 +22,10 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 18px 16px;
+      padding: 16px;
       overflow-x: hidden;
       position: relative;
     }
-
-    /* Luxury Showroom Watermark */
     .bg-watermark {
       position: fixed;
       inset: 0;
@@ -64,19 +61,18 @@
       pointer-events: none;
       z-index: 0;
     }
-
     .container {
       position: relative;
       z-index: 1;
       width: 100%;
       max-width: 530px;
-      background: rgba(12, 14, 20, 0.84);
+      background: rgba(12, 14, 20, 0.86);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(212, 175, 55, 0.28);
+      border: 1px solid rgba(212, 175, 55, 0.3);
       border-radius: 24px;
-      padding: 24px 28px;
-      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 236, 179, 0.15);
+      padding: 22px 26px;
+      box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.85);
     }
     .badge {
       display: inline-flex;
@@ -91,21 +87,21 @@
       text-transform: uppercase;
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     h1 {
       margin: 0;
       font-family: 'Cinzel', serif;
-      font-size: 29px;
+      font-size: 28px;
       font-weight: 800;
       letter-spacing: 0.03em;
       background: linear-gradient(135deg, #fffbeb 20%, #e6c266 60%, #b48628 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .subtitle { margin: 4px 0 18px; font-size: 13px; color: #9ca3af; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .field { margin-bottom: 14px; }
+    .subtitle { margin: 4px 0 16px; font-size: 13px; color: #9ca3af; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { margin-bottom: 12px; }
     label {
       display: flex;
       justify-content: space-between;
@@ -119,19 +115,18 @@
     label span { color: #e6c266; font-weight: 700; }
     select, input[type="number"] {
       width: 100%;
-      background: rgba(20, 23, 32, 0.92);
-      border: 1px solid rgba(212, 175, 55, 0.22);
+      background: rgba(20, 23, 32, 0.95);
+      border: 1px solid rgba(212, 175, 55, 0.25);
       color: #f9fafb;
-      padding: 10px 14px;
+      padding: 10px 12px;
       border-radius: 12px;
       font-size: 14px;
       font-weight: 500;
       outline: none;
-      transition: 0.2s;
     }
     select:focus, input[type="number"]:focus {
       border-color: #d4af37;
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
     }
     optgroup { background: #0f1117; color: #e6c266; font-weight: 700; }
     option { background: #141720; color: #f8fafc; }
@@ -140,50 +135,72 @@
     .pill {
       flex: 1;
       text-align: center;
-      padding: 9px 8px;
-      background: rgba(22, 25, 35, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 9px 6px;
+      background: rgba(22, 25, 35, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 12px;
       font-size: 12.5px;
       font-weight: 600;
       color: #9ca3af;
       cursor: pointer;
-      transition: all 0.2s ease;
+      user-select: none;
+      transition: 0.15s ease;
     }
     .pill.active {
       background: linear-gradient(135deg, #d4af37, #9a731e);
       color: #090a0f;
       font-weight: 700;
       border-color: transparent;
-      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
     }
+    .submit-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 13px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #f3d27a 0%, #d4af37 50%, #a67c1e 100%);
+      color: #090a0f;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(212, 175, 55, 0.32);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(212, 175, 55, 0.45);
+    }
+    .submit-btn:active { transform: scale(0.99); }
     .result-box {
-      margin-top: 18px;
-      padding: 16px 18px;
-      border-radius: 18px;
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.14), rgba(20, 22, 30, 0.9));
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(20, 22, 30, 0.92));
       border: 1px solid rgba(212, 175, 55, 0.4);
       text-align: center;
+      transition: 0.2s ease;
     }
     .result-label {
-      font-size: 11px;
+      font-size: 10.5px;
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: #f3d27a;
       font-weight: 700;
     }
     .price-main {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 800;
-      margin: 4px 0 10px;
+      margin: 4px 0 8px;
       color: #ffffff;
-      letter-spacing: -0.02em;
     }
     .model-chips { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
     .chip {
-      background: rgba(10, 12, 18, 0.8);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      padding: 5px 12px;
+      background: rgba(10, 12, 18, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.24);
+      padding: 4px 11px;
       border-radius: 999px;
       font-size: 11.5px;
       color: #d1d5db;
@@ -206,7 +223,7 @@
     <div class="grid-2">
       <div class="field">
         <label>Car Brand</label>
-        <select id="brand" onchange="predict()">
+        <select id="brand">
           <optgroup label="Popular & Mass-Market">
             <option value="6.5">Maruti Suzuki</option>
             <option value="7.5" selected>Hyundai</option>
@@ -240,51 +257,43 @@
 
       <div class="field">
         <label>Kilometers</label>
-        <input type="number" id="km" value="35000" min="0" step="1000" oninput="predict()" />
+        <input type="number" id="km" value="35000" min="0" step="1000" />
       </div>
     </div>
 
     <div class="field">
       <label>Vehicle Age <span id="ageDisplay">3 Years</span></label>
-      <input type="range" id="age" min="0" max="15" value="3" oninput="updateAge()" />
+      <input type="range" id="age" min="0" max="15" value="3" />
     </div>
 
     <div class="field">
       <label>Fuel Type</label>
-      <div class="pills">
-        <div class="pill active" onclick="selectPill('fuel', 0, this)">⛽ Petrol</div>
-        <div class="pill" onclick="selectPill('fuel', 0.08, this)">🛢️ Diesel</div>
-        <div class="pill" onclick="selectPill('fuel', 0.12, this)">⚡ Electric / Hybrid</div>
+      <div class="pills" data-group="fuel">
+        <div class="pill active" data-val="0">⛽ Petrol</div>
+        <div class="pill" data-val="0.08">🛢️ Diesel</div>
+        <div class="pill" data-val="0.12">⚡ Electric / Hybrid</div>
       </div>
     </div>
 
     <div class="field">
       <label>Transmission</label>
-      <div class="pills">
-        <div class="pill active" onclick="selectPill('trans', 0, this)">⚙️ Manual</div>
-        <div class="pill" onclick="selectPill('trans', 0.12, this)">✨ Automatic / DCT</div>
+      <div class="pills" data-group="trans">
+        <div class="pill active" data-val="0">⚙️ Manual</div>
+        <div class="pill" data-val="0.12">✨ Automatic / DCT</div>
       </div>
     </div>
 
     <div class="field">
       <label>Ownership History</label>
-      <div class="pills">
-        <div class="pill active" onclick="selectPill('owner', 0, this)">1st Owner</div>
-        <div class="pill" onclick="selectPill('owner', 0.08, this)">2nd Owner</div>
-        <div class="pill" onclick="selectPill('owner', 0.16, this)">3rd+ Owner</div>
+      <div class="pills" data-group="owner">
+        <div class="pill active" data-val="0">1st Owner</div>
+        <div class="pill" data-val="0.08">2nd Owner</div>
+        <div class="pill" data-val="0.16">3rd+ Owner</div>
       </div>
     </div>
 
-    <div class="result-box">
+    <button type="button" class="submit-btn" id="predictBtn">✦ Calculate Fair Market Value</button>
+
+    <div class="result-box" id="resultBox">
       <div class="result-label">Estimated Fair Market Value</div>
       <div class="price-main" id="avgPrice">₹ 6.08 Lakhs</div>
-      <div class="model-chips">
-        <div class="chip">Random Forest: <strong id="rfPrice">₹ 6.03L</strong></div>
-        <div class="chip">Neural Network (ANN): <strong id="annPrice">₹ 6.13L</strong></div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const state = { fuel: 0, trans: 0, owner: 0 };
-
